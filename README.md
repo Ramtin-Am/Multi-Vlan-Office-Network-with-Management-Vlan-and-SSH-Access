@@ -18,15 +18,8 @@ This setup emphasizes **network segmentation, security, and best practices** in 
 
 ## **Network Topology**
 ![Network Topology](topology.png)  
-*Replace `topology.png` with a screenshot or diagram of your Packet Tracer setup.*
 
-**Topology Overview:**
-- Switch (SW1) connects all VLANs and hosts VLAN 99 for management.  
-- Router handles inter-VLAN routing via sub-interfaces.  
-- Admin PC on a separate subnet or VLAN 99 can SSH into switch for configuration.  
-- Department PCs are connected to access ports in VLANs 10, 20, and 30.
 
----
 
 ## **IP Addressing Scheme**
 
@@ -55,16 +48,16 @@ name Finance
 vlan 30
 name IT
 vlan 99
-name MANAGEMENT
+name Management
 
 # Assign VLANs to ports
+interface fastEthernet0/1
+ switchport mode access
+ switchport access vlan 10
 interface fastEthernet0/2
  switchport mode access
  switchport access vlan 10
-interface fastEthernet0/3
- switchport mode access
- switchport access vlan 10
-# Repeat for VLANs 20, 30, 99
+# Repeat for VLANs 20, 30 with correspondent ports and for VLAN 99
 
 # Trunk uplink to router
 interface gigabitEthernet0/1
@@ -81,8 +74,8 @@ ip default-gateway 192.168.99.254
 # SSH configuration
 hostname SW1
 ip domain-name office.local
-username admin privilege 15 secret cisco123
-line vty 0 4
+username admin privilege 15 secret 222
+line vty 0 15
  login local
  transport input ssh
 crypto key generate rsa
@@ -113,3 +106,12 @@ interface gigabitEthernet0/0/0
 interface gigabitEthernet 0/0/1
 ip address 192.168.1.10 255.255.255.0
 no shutdown
+
+# SSH configuration
+hostname R1
+ip domain-name office.local
+username admin privilege 15 secret 222
+line vty 0 15
+ login local
+ transport input ssh
+crypto key generate rsa
