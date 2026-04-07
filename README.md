@@ -16,8 +16,8 @@ This setup emphasizes **network segmentation, security, and best practices** in 
 
 ---
 
-## **Network Topology**
-![Network Topology](topology.png)  
+## **How to run**
+For running and seeing this Network design, you must have packet tracer already installed. Just download the file and open it via Packet Tracer
 
 
 
